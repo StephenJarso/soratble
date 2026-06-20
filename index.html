@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🦹 Superhero Intelligence Database</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="app-header">
+      <h1>Superhero Intelligence Database</h1>
+      <p>Classified villain access only</p>
+    </header>
+
+    <main class="app-container">
+      <section class="controls">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search heroes by name..."
+        />
+
+        <label>
+          Results per page:
+          <select id="page-size">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="all">All</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="table-container" class="table-container"></section>
+
+      <nav id="pagination-controls" class="pagination"></nav>
+    </main>
+
+    <footer class="app-footer">
+      <p>© Villain Intelligence Network</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
