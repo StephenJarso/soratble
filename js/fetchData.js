@@ -116,4 +116,5 @@ export {
   getHeroById,
   normalizeHero,
   extractNumericValue,
+  getNestedValue,
 };

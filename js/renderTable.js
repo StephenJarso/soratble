@@ -1,8 +1,5 @@
-/**
- * Create and render the superhero table
- * @param {HTMLElement} container - Parent element where the table will live
- * @param {Array} heroes - Array of normalized hero objects
- */
+ // Create and render the superhero table
+ 
 export function renderTable(container, heroes) {
   container.innerHTML = "";
 
@@ -15,27 +12,24 @@ export function renderTable(container, heroes) {
   container.appendChild(table);
 }
 
-/**
- * Create table header
- */
 function createTableHead() {
   const thead = document.createElement("thead");
   const row = document.createElement("tr");
 
   const columns = [
-    { key: "icon", label: "Icon" },
+    { key: "images.xs", label: "Icon" },
     { key: "name", label: "Name" },
     { key: "fullName", label: "Full Name" },
-    { key: "intelligence", label: "Intelligence" },
-    { key: "strength", label: "Strength" },
-    { key: "speed", label: "Speed" },
-    { key: "durability", label: "Durability" },
-    { key: "power", label: "Power" },
-    { key: "combat", label: "Combat" },
+    { key: "powerstats.intelligence", label: "Intelligence" },
+    { key: "powerstats.strength", label: "Strength" },
+    { key: "powerstats.speed", label: "Speed" },
+    { key: "powerstats.durability", label: "Durability" },
+    { key: "powerstats.power", label: "Power" },
+    { key: "powerstats.combat", label: "Combat" },
     { key: "race", label: "Race" },
     { key: "gender", label: "Gender" },
-    { key: "height", label: "Height" },
-    { key: "weight", label: "Weight" },
+    { key: "height.cm", label: "Height" },
+    { key: "weight.kg", label: "Weight" },
     { key: "placeOfBirth", label: "Place of Birth" },
     { key: "alignment", label: "Alignment" },
   ];
@@ -43,7 +37,7 @@ function createTableHead() {
   columns.forEach((column) => {
     const th = document.createElement("th");
     th.textContent = column.label;
-    th.dataset.key = column.key; // used later for sorting
+    th.dataset.key = column.key; 
     row.appendChild(th);
   });
 
@@ -51,28 +45,26 @@ function createTableHead() {
   return thead;
 }
 
-/**
- * Create table body
- */
+
 function createTableBody(heroes) {
   const tbody = document.createElement("tbody");
 
   heroes.forEach((hero) => {
     const row = document.createElement("tr");
 
-    row.appendChild(createIconCell(hero.icon));
+    row.appendChild(createIconCell(hero.images?.xs));
     row.appendChild(createTextCell(hero.name));
     row.appendChild(createTextCell(hero.fullName));
-    row.appendChild(createStatCell(hero.intelligence));
-    row.appendChild(createStatCell(hero.strength));
-    row.appendChild(createStatCell(hero.speed));
-    row.appendChild(createStatCell(hero.durability));
-    row.appendChild(createStatCell(hero.power));
-    row.appendChild(createStatCell(hero.combat));
+    row.appendChild(createStatCell(hero.powerstats.intelligence));
+    row.appendChild(createStatCell(hero.powerstats.strength));
+    row.appendChild(createStatCell(hero.powerstats.speed));
+    row.appendChild(createStatCell(hero.powerstats.durability));
+    row.appendChild(createStatCell(hero.powerstats.power));
+    row.appendChild(createStatCell(hero.powerstats.combat));
     row.appendChild(createTextCell(hero.race));
     row.appendChild(createTextCell(hero.gender));
-    row.appendChild(createNumberCell(hero.height, "cm"));
-    row.appendChild(createNumberCell(hero.weight, "kg"));
+    row.appendChild(createNumberCell(hero.height?.cm, "cm"));
+    row.appendChild(createNumberCell(hero.weight?.kg, "kg"));
     row.appendChild(createTextCell(hero.placeOfBirth));
     row.appendChild(createTextCell(hero.alignment));
 
@@ -111,6 +103,15 @@ function createStatCell(value) {
 
 function createNumberCell(value, unit) {
   const td = document.createElement("td");
-  td.textContent = value ? `${value} ${unit}` : "—";
+    const isMissing =
+    value == null ||
+    value === "" ||
+    value === "—" ||
+    Number.isNaN(value);
+     if (isMissing) {
+    td.textContent = "—";
+    return td;
+  }
+  td.textContent = `${value} ${unit}`;
   return td;
 }

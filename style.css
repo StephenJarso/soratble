@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.app-header,
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  background: #020617;
+}
+
+.app-container {
+  padding: 1rem;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+input,
+select {
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: none;
+}
+
+.hero-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hero-table th,
+.hero-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #334155;
+  text-align: left;
+}
+
+.hero-table th {
+  cursor: pointer;
+  background: #020617;
+}
+
+.hero-table tr:hover {
+  background: #1e293b;
+}
+
+.hero-icon {
+  width: 40px;
+  height: auto;
+}
+
+.pagination {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
